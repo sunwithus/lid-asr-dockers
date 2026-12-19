@@ -1,0 +1,12 @@
+.git/
+.aider*
+docker/
+*.tar
+**/*aligner*
+models/*.gguf
+models/**/*.gguf
+**/__pycache__/
+**/*.pyc
+*.log
+compare_*.json
+sweep_*.json

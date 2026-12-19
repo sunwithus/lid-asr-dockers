@@ -1,0 +1,15 @@
+[project]
+name = "shield-tiny-telegram"
+version = "1.0.0"
+description = "Shield ASR + LID API in one image: Telegram tinyasr (speech) and tinylid (spoken language ID), CPU."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi (>=0.115.0,<1.0.0)",
+    "fastapi-offline (>=1.7.0,<2.0.0)",
+    "uvicorn (>=0.30.0,<1.0.0)",
+    "python-multipart (>=0.0.9,<1.0.0)",
+]
+
+[tool.poetry]
+requires-poetry = ">=2.0"
+package-mode = false

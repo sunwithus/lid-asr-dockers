@@ -1,0 +1,1 @@
+{"error":{"code":"not_supported","message":"streaming is not supported by Whisper; use POST /v1/audio/transcriptions"}}

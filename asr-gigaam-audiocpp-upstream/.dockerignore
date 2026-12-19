@@ -1,0 +1,6 @@
+docker/
+*.tar
+models/*.gguf
+models/**/*.gguf
+**/__pycache__/
+**/*.pyc

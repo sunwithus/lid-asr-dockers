@@ -1,0 +1,13 @@
+__pycache__
+*.pyc
+.git
+.gitignore
+*.md
+models
+docker
+scripts
+tinyasr-src/target
+tinylid-src/target
+*.cmd
+*.ps1
+*.log

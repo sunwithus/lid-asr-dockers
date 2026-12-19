@@ -1,0 +1,86 @@
+[project]
+name = "whisper-asr-webservice"
+version = "1.11.0-dev"
+description = "faster-whisper Shield ASR API: local Silero VAD (VAD_MODEL), VAD_PARAMETERS env, ASR_BEAM_SIZE."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pyyaml (>=6.0.2)",
+    "uvloop (>=0.19.0)",
+    "pydantic (>=2.7.0,<3.0.0)",
+    "fastapi (>=0.115.14)",
+    "fastapi-offline (>=1.7.0,<2.0.0)",
+    "uvicorn[standard] (>=0.35.0)",
+    "python-multipart (>=0.0.20)",
+    "ffmpeg-python (>=0.2.0)",
+    "numpy (>=2.2.6)",
+    "faster-whisper (>=1.1.1)",
+    "ctranslate2 (>=4.5.0)",
+]
+authors = [
+    { name = "Ahmet Öner" },
+    { name = "Besim Alibegovic" }
+]
+license = { text = "MIT" }
+readme = "README.md"
+keywords = ["speech-recognition", "whisper", "asr", "webservice"]
+
+[tool.poetry]
+requires-poetry = ">=2.0"
+packages = [{ include = "app" }]
+
+[project.urls]
+Homepage = "https://github.com/ahmetoner/whisper-asr-webservice/"
+Repository = "https://github.com/ahmetoner/whisper-asr-webservice"
+
+[project.scripts]
+whisper-asr-webservice = "app.webservice:start"
+
+[project.optional-dependencies]
+cpu = [
+    "torch (==2.7.1)",
+    "torchaudio (==2.7.1)"
+]
+
+[[tool.poetry.source]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+priority = "explicit"
+
+[tool.poetry.dependencies]
+torch = [
+    { markers = "extra == 'cpu' and platform_machine == 'x86_64' and sys_platform != 'darwin'", source = "pytorch-cpu"},
+    { markers = "extra == 'cpu' and sys_platform == 'darwin'", source = "pypi"},
+    { markers = "extra == 'cpu' and platform_machine == 'aarch64' and sys_platform != 'darwin'", source = "pypi"},
+]
+torchaudio = [
+    { markers = "extra == 'cpu' and platform_machine == 'x86_64' and sys_platform != 'darwin'", source = "pytorch-cpu"},
+    { markers = "extra == 'cpu' and sys_platform == 'darwin'", source = "pypi"},
+    { markers = "extra == 'cpu' and platform_machine == 'aarch64' and sys_platform != 'darwin'", source = "pypi"},
+]
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.3.4,<9.0.0"
+ruff = ">=0.9.6,<1.0.0"
+black = ">=25.1.0,<26.0.0"
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+skip-string-normalization = true
+line-length = 120
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "C", "B"]
+ignore = ["E501", "C901"]
+
+[tool.ruff.lint.isort]
+order-by-type = true
+relative-imports-order = "closest-to-furthest"
+extra-standard-library = ["typing"]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+known-first-party = []

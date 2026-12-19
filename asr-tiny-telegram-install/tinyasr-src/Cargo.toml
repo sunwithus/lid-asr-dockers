@@ -1,0 +1,20 @@
+[package]
+name = "tinyshield-asr-bridge"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "stdin/stdout bridge between the Shield ASR HTTP API and tinyasr (no external crates)"
+publish = false
+
+[[bin]]
+name = "tinyshield-asr-bridge"
+path = "src/main.rs"
+
+[dependencies]
+tinyasr = { path = "vendor/tinyasr" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

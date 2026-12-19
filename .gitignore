@@ -1,0 +1,75 @@
+# Freebuff local files
+.freebuff/
+.freebuff
+
+# Secrets / local environment
+.env
+*.env
+_Compose/.env
+
+# Model weights and other large runtime artifacts
+# (keep the README.txt files that describe how to download them)
+**/models/*
+!**/models/README.txt
+*.onnx
+*.gguf
+*.bin
+*.pth
+*.safetensors
+*.tzf
+*.tflite
+*.pt
+
+# Docker image archives
+*.tar
+*.tar.gz
+*.tgz
+*.tar.zst
+**/docker/*.tar
+**/docker/*.tar.sha256
+
+# Local wheels
+**/wheels/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+.tox/
+
+# Caches
+.cache/
+**/.cache/
+.huggingface/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Rust
+**/target/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.idea/
+.vscode/
+*.code-workspace

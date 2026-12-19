@@ -1,0 +1,15 @@
+.git
+.venv
+venv
+models/
+docker/
+*.tar
+scripts/
+*.md
+!README.md
+*.txt
+tests/
+__pycache__/
+*.pyc
+*.log
+wheels/

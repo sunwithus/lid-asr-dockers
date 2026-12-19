@@ -1,0 +1,11 @@
+# Shield ASR Python dependencies for the Qwen3-ASR / audio.cpp image.
+# Installed into /opt/venv by the Dockerfile. Versions match the ones the API
+# layer was tested against (FireRed VAD chunking runs inside the engine, so
+# onnxruntime is not needed here).
+fastapi==0.138.1
+starlette==1.10.0
+pydantic==2.14.4
+uvicorn==0.49.0
+httpx==0.28.1
+numpy==2.4.6
+python-multipart==0.0.32

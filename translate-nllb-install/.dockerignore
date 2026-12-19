@@ -1,0 +1,10 @@
+docker/
+models/
+scripts/
+*.md
+*.txt
+!requirements-docker.txt
+.git/
+__pycache__/
+*.pyc
+.venv/

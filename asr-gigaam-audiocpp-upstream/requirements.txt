@@ -1,0 +1,9 @@
+# Shield ASR Python dependencies for the GigaAM/audio.cpp image.
+# Installed into /opt/venv by the Dockerfile; pinned to the latest versions
+# the API layer was tested against.
+fastapi==0.168.1
+uvicorn==0.57.0
+httpx==0.29.0
+numpy==2.5.5
+onnxruntime==1.32.0
+python-multipart==0.0.34

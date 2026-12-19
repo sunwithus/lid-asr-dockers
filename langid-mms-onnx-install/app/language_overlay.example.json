@@ -1,0 +1,4 @@
+{
+  "example_ext": ["new", "New language display"],
+  "_comment": "Скопируйте как language_overlay.json рядом с main.py чтобы расширить ISO639-3→(whisper-код, имя). Поля: ключ = iso639_3 нижним регистром, значение = [language_code, English name]"
+}

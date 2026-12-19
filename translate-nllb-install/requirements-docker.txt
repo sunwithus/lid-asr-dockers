@@ -1,0 +1,12 @@
+fastapi>=0.115.0
+fastapi-offline>=1.7.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+numpy>=1.26,<2.3
+# GlotLID: для Python≥3.10 / numpy2
+fasttext-numpy2-wheel>=0.9.2
+huggingface-hub>=0.24.0
+transformers>=4.44.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+ctranslate2>=4.4.0

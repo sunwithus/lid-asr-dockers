@@ -1,0 +1,188 @@
+openapi: 3.0.3
+info:
+  title: Shield ASR API
+  version: "1.1.0"
+  description: Единый HTTP-контракт для self-hosted ASR-контейнеров команды Shield.
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AsrHealthResponse"
+  /v1/audio/transcriptions:
+    post:
+      summary: Transcribe audio (always JSON)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                audio_file:
+                  type: string
+                  format: binary
+                  description: Alias for file
+                language:
+                  type: string
+                task:
+                  type: string
+                  enum: [transcribe, translate]
+                word_timestamps:
+                  type: boolean
+                vad_filter:
+                  type: boolean
+                encode:
+                  type: boolean
+                initial_prompt:
+                  type: string
+                  description: Whisper-only context hint
+                vad_parameters:
+                  type: string
+                  description: JSON string (Silero VadOptions for whisper)
+                segmentation:
+                  type: string
+                  enum: [auto, pyannote, time]
+                  description: GigaAM-only
+      responses:
+        "200":
+          description: Transcription result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AsrTranscriptionResponse"
+  /v1/audio/transcriptions/stream:
+    post:
+      summary: Stream transcript (SSE, optional — GigaAM audio.cpp upstream)
+      description: >
+        OpenAI-style SSE (transcript.text.delta / transcript.text.done).
+        Not all ASR containers implement this route.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                audio_file:
+                  type: string
+                  format: binary
+                language:
+                  type: string
+                task:
+                  type: string
+                  enum: [transcribe]
+                endpoint_silence_ms:
+                  type: integer
+                  minimum: 0
+      responses:
+        "200":
+          description: SSE stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        "501":
+          description: Streaming disabled or unsupported engine
+  /v1/audio/language-detection:
+    post:
+      summary: Detect spoken language
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                encode:
+                  type: boolean
+      responses:
+        "200":
+          description: Language detection result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AsrLanguageDetectionResponse"
+components:
+  schemas:
+    AsrLanguageInfo:
+      type: object
+      properties:
+        code:
+          type: string
+        confidence:
+          type: number
+          format: float
+        source:
+          type: string
+          enum: [detected, requested, model, unknown]
+    AsrSegment:
+      type: object
+      properties:
+        start: { type: number }
+        end: { type: number }
+        text: { type: string }
+    AsrWord:
+      type: object
+      properties:
+        start: { type: number }
+        end: { type: number }
+        word: { type: string }
+    AsrMeta:
+      type: object
+      properties:
+        engine: { type: string }
+        model: { type: string }
+        inference_seconds: { type: number }
+        extra: { type: object }
+    AsrTranscriptionResponse:
+      type: object
+      required: [text, meta]
+      properties:
+        text: { type: string }
+        language:
+          $ref: "#/components/schemas/AsrLanguageInfo"
+        duration_seconds: { type: number }
+        segments:
+          type: array
+          items:
+            $ref: "#/components/schemas/AsrSegment"
+        words:
+          type: array
+          items:
+            $ref: "#/components/schemas/AsrWord"
+        meta:
+          $ref: "#/components/schemas/AsrMeta"
+    AsrLanguageDetectionResponse:
+      type: object
+      properties:
+        language:
+          $ref: "#/components/schemas/AsrLanguageInfo"
+        meta:
+          $ref: "#/components/schemas/AsrMeta"
+    AsrHealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded, error]
+        api_version: { type: string }
+        engine: { type: string }
+        model: { type: string }

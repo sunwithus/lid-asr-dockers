@@ -1,0 +1,349 @@
+# ASR / LID / Translate — порты строго как в Shield.Estimator/appsettings.json
+#   LanguageIdentification.BaseUrl    http://192.168.2.254:8012  -> lid-mms
+#   ShieldTranslate.BaseUrl           http://192.168.2.254:8023  -> translate-nllb
+#   Asr.Endpoints whisper-ru          http://192.168.2.254:9002  -> whisper-ru
+#   Asr.Endpoints whisper-uz          http://192.168.2.254:9003  -> whisper-uz
+#   Asr.Endpoints qwen3asr            http://192.168.2.254:8000  -> qwen3-asr
+#   Asr.Endpoints gigaam              http://192.168.2.254:8014  -> gigaam
+#   Asr.Endpoints gigaam-multi        http://192.168.2.254:8015  -> gigaam-multi
+#   Asr.Endpoints vosk-tajik          http://192.168.2.254:2712  -> vosk-tajik
+#   (дополнительно, модели Telegram, CPU)
+#   LanguageIdentification (alt)      http://192.168.2.254:8011x  -> lid-tinylid
+#   Asr.Endpoints tinyasr-uz          http://192.168.2.254:9004  -> tinyasr-uz
+#   Asr.Endpoints tinyasr-ru          http://192.168.2.254:9005  -> tinyasr-ru
+# Magistral (8030 SpeakerEmbedding, 1111 MagistralZvec) и LLM 5001 сюда не входят.
+
+x-gpu: &gpu
+  gpus: all
+
+x-nvidia-env: &nvidia-env
+  NVIDIA_VISIBLE_DEVICES: "all"
+  NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+  HF_HUB_OFFLINE: "1"
+
+services:
+  # LanguageIdentification: POST /v1/audio/language-detection
+  lid-mms:
+    <<: *gpu
+    image: mms-lid-shield-onnx:local
+    container_name: lid-mms-8012
+    restart: unless-stopped
+    ports: ["8012:8012"]
+    shm_size: "2g"
+    environment:
+      <<: *nvidia-env
+      PORT: "8012"
+      LID_BACKEND: "onnx"
+      ONNX_MODEL_LOCAL: "/app/models/mms-lid-126-onnx-fp16"
+      LID_DEVICE: "auto"
+      MAX_PARALLEL_GPU: "1"
+    volumes:
+      - "D:/_Install/langid-mms-onnx-install/models:/app/models:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import os,urllib.request; urllib.request.urlopen(\"http://127.0.0.1:\"+os.environ[\"PORT\"]+\"/health\", timeout=10)'"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 120s
+
+  # LanguageIdentification (tinylid — модель Telegram, CPU): POST /v1/audio/language-detection
+  # 78 языков, 4.4 MB. Слушает 8012 — тот же порт, что LanguageIdentification.BaseUrl
+  # в appsettings.json, поэтому заменяет lid-mms один-в-один (включать один из двух).
+  #   docker compose --profile tinylid up -d lid-tinylid
+  # Образ общий с tinyasr: выбор сервиса — SERVICE=lid.
+  lid-tinylid:
+    profiles: ["tinylid"]
+    image: tiny-telegram-shield:local
+    container_name: lid-tinylid-8012
+    restart: unless-stopped
+    ports: ["8012:8012"]
+    environment:
+      SERVICE: "lid"
+      PORT: "8012"
+      LID_MODEL_PATH: "/models/tinylid.bin"
+      LID_MODEL_NAME: "tinylid.bin"
+      LID_MAX_AUDIO_SECONDS: "30"
+      MAX_PARALLEL: "1"
+    volumes:
+      - "D:/_Install/asr-tiny-telegram-install/models:/models:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import os,urllib.request; urllib.request.urlopen(\"http://127.0.0.1:\"+os.environ[\"PORT\"]+\"/health\", timeout=15)'"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 60s
+
+  # ShieldTranslate: POST /v1/text/translations (NLLB-200 3.3B float16 + GlotLID)
+  translate-nllb:
+    <<: *gpu
+    image: nllb-translate:local
+    container_name: translate-nllb-8023
+    restart: unless-stopped
+    ports: ["8023:8020"]
+    environment:
+      <<: *nvidia-env
+      NLLB_DEVICE: "cuda"
+      NLLB_COMPUTE_TYPE: "float16"
+      NLLB_MODEL_NAME: "facebook/nllb-200-3.3B"
+      NLLB_MODEL_LOCAL: "/mnt/nllb"
+      NLLB_MAX_SEGMENT_WORDS: "6"
+      NLLB_MAX_SEGMENT_CHARS: "55"
+      NLLB_RETRY_ON_COPY: "1"
+      NLLB_FIX_UZ_PHRASES: "1"
+      NLLB_NORMALIZE_UZ_APOSTROPHE: "1"
+      NLLB_BEAM_SIZE: "4"
+      GLOTLID_MODEL_LOCAL: "/mnt/glotlid/model_v3.bin"
+      LID_ACCEPT_THRESHOLD: "0.55"
+      LID_MIN_CHARS: "8"
+      LID_MIN_CHARS_CJK: "4"
+      DEFAULT_SOURCE_LANGUAGE: "en"
+      MAX_PARALLEL: "1"
+    volumes:
+      - "D:/_Install/translate-nllb-install/app:/app:ro"
+      - "D:/_Install/translate-nllb-install/models/GlotLID:/mnt/glotlid:ro"
+      - "D:/_Install/translate-nllb-install/models/nllb-200-3.3B-ct2-float16:/mnt/nllb:ro"
+
+  # Asr.Endpoints[id=whisper-ru] — DefaultEndpointId, Language=auto
+  whisper-ru:
+    <<: *gpu
+    image: whisper-asr:local
+    container_name: asr-whisper-ru-9002
+    restart: unless-stopped
+    ports: ["9002:9000"]
+    environment:
+      <<: *nvidia-env
+      MODEL_IDLE_TIMEOUT: "0"
+      AC_BACKEND: "cuda"
+      ASR_MODEL: "/models/ct2"
+      ASR_MODEL_PATH: "/models/ct2"
+      ASR_QUANTIZATION: "float16"
+      VAD_MODEL: "/vad"
+    volumes:
+      - "D:/_Install/asr-whisper-install/models/whisper-podlodka-turbo-ct2-float16:/models/ct2:ro"
+      - "D:/_Install/VAD:/vad:ro"
+
+  # Asr.Endpoints[id=whisper-uz] — Language=uz
+# 2026-11-17: для uz рекомендуется gigaam-multi-ac :8115 — WER 14.19% против
+# 17.74% (rubaistt) на телефонной симуляции 8 кГц G.711, RTF в ~8 раз ниже.
+# whisper-uz оставлен как fallback (даёт пунктуацию, которой нет у CTC).
+  whisper-uz:
+    <<: *gpu
+    image: whisper-asr:local
+    container_name: asr-whisper-uz-9003
+    restart: unless-stopped
+    ports: ["9003:9000"]
+    environment:
+      <<: *nvidia-env
+      MODEL_IDLE_TIMEOUT: "0"
+      AC_BACKEND: "cuda"
+      ASR_MODEL: "/models/ct2"
+      ASR_MODEL_PATH: "/models/ct2"
+      ASR_QUANTIZATION: "float16"
+      VAD_MODEL: "/vad"
+    volumes:
+      - "D:/_Install/asr-whisper-install/models/rubaistt-v2-medium-ct2:/models/ct2:ro"
+      - "D:/_Install/VAD:/vad:ro"
+
+  # tinyasr (модели Telegram, CPU, INT4): узбекский и русский.
+  # Образ общий с LID (tiny-telegram-shield) — сервис выбирается SERVICE=asr.
+  # Asr.Endpoints[id=tinyasr-uz]  — uz-Latn / uz-Cyrl / en
+  tinyasr-uz:
+    image: tiny-telegram-shield:local
+    container_name: asr-tinyasr-uz-9004
+    restart: unless-stopped
+    ports: ["9004:9004"]
+    environment:
+      SERVICE: "asr"
+      PORT: "9004"
+      ASR_MODEL_PATH: "/models/uz.tzf"
+      ASR_MODEL_NAME: "tinyasr-uz"
+      ASR_THREADS: "0"
+      ASR_BEAM: "4"
+      MAX_AUDIO_SECONDS: "600"
+      MAX_PARALLEL: "1"
+    volumes:
+      - "D:/_Install/asr-tiny-telegram-install/models:/models:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import os,urllib.request; urllib.request.urlopen(\"http://127.0.0.1:\"+os.environ[\"PORT\"]+\"/health\", timeout=15)'"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 60s
+
+  # Asr.Endpoints[id=tinyasr-ru] — ru / uk / en
+  tinyasr-ru:
+    image: tiny-telegram-shield:local
+    container_name: asr-tinyasr-ru-9005
+    restart: unless-stopped
+    ports: ["9005:9004"]
+    environment:
+      SERVICE: "asr"
+      PORT: "9004"
+      ASR_MODEL_PATH: "/models/en-ru-uk.tzf"
+      ASR_MODEL_NAME: "tinyasr-en-ru-uk"
+      ASR_THREADS: "0"
+      ASR_BEAM: "4"
+      MAX_AUDIO_SECONDS: "600"
+      MAX_PARALLEL: "1"
+    volumes:
+      - "D:/_Install/asr-tiny-telegram-install/models:/models:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import os,urllib.request; urllib.request.urlopen(\"http://127.0.0.1:\"+os.environ[\"PORT\"]+\"/health\", timeout=15)'"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 60s
+
+  # Asr.Endpoints[id=qwen3asr] — zh, ko, ja, yue, th, vi, id, hi
+  # 2026-11-17: для zh/yue рекомендуется firered-asr2 :8013 (scripts\run_container_gpu.cmd
+  # в asr-firered2-install): пунктуация FireRedPunc + дикторы, CER ниже (3.05 vs 3.76),
+  # скорость та же. qwen3 остаётся для ko/ja/th/vi/id/hi и пословных таймкодов.
+  qwen3-asr:
+    <<: *gpu
+    image: qwen3-asr-torch-gpu:local
+    container_name: asr-qwen3-8000
+    restart: unless-stopped
+    ports: ["8000:8000"]
+    shm_size: "4g"
+    environment:
+      <<: *nvidia-env
+      PORT: "8000"
+      QWEN3_MODEL_PATH: "/models/Qwen3-ASR-1.7B"
+      QWEN3_MODEL_NAME: "Qwen3-ASR-1.7B"
+      QWEN3_MAX_SEGMENT_SECONDS: "90"
+      QWEN3_MAX_NEW_TOKENS: "512"
+      QWEN3_USE_PYANNOTE: "1"
+      QWEN3_VAD_DEVICE: "cpu"
+      PYANNOTE_SEGMENTATION_PATH: "/models/pyannote-segmentation-3.0"
+      TORCH_CUDA_ALLOC_CONF: "max_split_size_mb:128"
+    volumes:
+      - "D:/_Install/asr-qwen3-torch-install/models/Qwen3-ASR-1.7B:/models/Qwen3-ASR-1.7B:ro"
+      - "D:/_Install/VAD/pyannote-segmentation-3.0:/models/pyannote-segmentation-3.0:ro"
+
+  # Asr.Endpoints[id=gigaam] — ru, uk, be. образ слушает 8012 по умолчанию, PORT сдвигает на 8014
+  gigaam:
+    <<: *gpu
+    image: gigaam-v3-e2e-rnnt:local
+    container_name: asr-gigaam-8014
+    restart: unless-stopped
+    ports: ["8014:8014"]
+    shm_size: "4g"
+    environment:
+      <<: *nvidia-env
+      PORT: "8014"
+      GIGAAM_MODEL_NAME: "v3_e2e_rnnt"
+      GIGAAM_DOWNLOAD_ROOT: "/app/models"
+      HF_HOME: "/app/models"
+      GIGAAM_DEVICE: "auto"
+      CHUNK_SECONDS: "24"
+      PYANNOTE_SEGMENTATION_PATH: "/app/models/pyannote-segmentation-3.0"
+    volumes:
+      - "D:/_Install/asr-gigaam-install/models:/app/models"
+      - "D:/_Install/VAD/pyannote-segmentation-3.0:/app/models/pyannote-segmentation-3.0:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import os,urllib.request; urllib.request.urlopen(\"http://127.0.0.1:\"+os.environ[\"PORT\"]+\"/health\", timeout=10)'"]
+      interval: 30s
+      timeout: 120s
+      retries: 3
+      start_period: 180s
+
+  # Asr.Endpoints[id=gigaam-multi] — kk, ky
+  gigaam-multi:
+    <<: *gpu
+    image: gigaam-multilingual:local
+    container_name: asr-gigaam-multi-8015
+    restart: unless-stopped
+    ports: ["8015:8015"]
+    shm_size: "4g"
+    environment:
+      <<: *nvidia-env
+      PORT: "8015"
+      GIGAAM_MULTI_REVISION: "large_ctc"
+      GIGAAM_MULTI_MODEL_DIR: "/app/models/gigaam-multilingual-large_ctc"
+      GIGAAM_DOWNLOAD_ROOT: "/app/models"
+      HF_HOME: "/app/models"
+      GIGAAM_DEVICE: "auto"
+      CHUNK_SECONDS: "24"
+      PYANNOTE_SEGMENTATION_PATH: "/app/models/pyannote-segmentation-3.0"
+    volumes:
+      - "D:/_Install/asr-gigaam-multi-install/models:/app/models"
+      - "D:/_Install/VAD/pyannote-segmentation-3.0:/app/models/pyannote-segmentation-3.0:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import os,urllib.request; urllib.request.urlopen(\"http://127.0.0.1:\"+os.environ[\"PORT\"]+\"/health\", timeout=10)'"]
+      interval: 30s
+      timeout: 120s
+      retries: 3
+      start_period: 180s
+
+  # Asr.Endpoints[id=vosk-tajik] — alphacep/vosk-model-tajik 0.63 (sherpa-onnx Zipformer2, CPU)
+  vosk-tajik:
+    profiles: ["vosk"]
+    image: vosk-zipformer2-asr-cpu:local
+    container_name: asr-vosk-tajik-2712
+    restart: unless-stopped
+    ports: ["2712:2712"]
+    environment:
+      PORT: "2712"
+      SHERPA_MODEL_PATH: "/model"
+      SHERPA_VAD_MODEL: "/vad/silero_vad.onnx"
+      SHERPA_SAMPLE_RATE: "16000"
+      SHERPA_PROVIDER: "cpu"
+      SHERPA_MODEL_NAME: "vosk-model-tajik-0.63"
+      MODEL_LANGUAGE: "tg"
+      SHERPA_NUM_THREADS: "4"
+    volumes:
+      - "D:/_Install/asr-vosk-zipformer2-install/models/vosk-model-tajik-0.63:/model:ro"
+      - "D:/_Install/asr-vosk-zipformer2-install/models/vad/silero_vad.onnx:/vad/silero_vad.onnx:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import os,urllib.request; urllib.request.urlopen(\"http://127.0.0.1:\"+os.environ[\"PORT\"]+\"/health\", timeout=10)'"]
+      interval: 30s
+      timeout: 60s
+      retries: 3
+      start_period: 120s
+
+  # ── audio.cpp (CUDA, F16 GGUF) — профиль audiocpp ──────────────────────────
+  # Запуск: docker compose --profile audiocpp up -d
+  # База: audiocpp-cuda-base:local (audiocpp-base-install). Порты новые, чтобы
+  # можно было сравнить с текущими сервисами; роуты Shield.Estimator переключаются
+  # на 8114/8115/8100 после проверки качества на D:\LanguagesTest.
+  # qwen3-ac: aligner снят (AC_ALIGNER_PATH пустой). Новый образ — asr-qwen3-audiocpp-upstream, порт 8102.
+
+  gigaam-ac:
+    <<: *gpu
+    profiles: ["audiocpp"]
+    image: gigaam-v3-audiocpp:local
+    container_name: asr-gigaam-ac-8114
+    restart: unless-stopped
+    ports: ["8114:8114"]
+    environment:
+      <<: *nvidia-env
+      PORT: "8114"
+    volumes:
+      - "D:/_Install/asr-gigaam-audiocpp-install/models:/models:ro"
+
+  gigaam-multi-ac:
+    <<: *gpu
+    profiles: ["audiocpp"]
+    image: gigaam-multilingual-audiocpp:local
+    container_name: asr-gigaam-multi-ac-8115
+    restart: unless-stopped
+    ports: ["8115:8115"]
+    environment:
+      <<: *nvidia-env
+      PORT: "8115"
+    volumes:
+      - "D:/_Install/asr-gigaam-multi-audiocpp-install/models:/models:ro"
+
+  qwen3-ac:
+    <<: *gpu
+    profiles: ["audiocpp"]
+    image: qwen3-asr-audiocpp:local
+    container_name: asr-qwen3-ac-8100
+    restart: unless-stopped
+    ports: ["8100:8100"]
+    environment:
+      <<: *nvidia-env
+      PORT: "8100"
+      AC_ALIGNER_PATH: ""
+    volumes:
+      - "D:/_Install/asr-qwen3-audiocpp-install/models:/models:ro"
