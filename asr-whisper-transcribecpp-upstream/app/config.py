@@ -84,16 +84,22 @@ class Settings:
     LOGPROB_THOLD = float(os.getenv("ASR_LOGPROB_THOLD", "-1.0"))
     NO_SPEECH_THOLD = _float("ASR_NO_SPEECH_THOLD", 0.6, 0.0)
 
-    # Профиль faster-whisper (VadOptions), устойчивый к пению и музыкальным паузам.
+    # Профиль Silero VAD для пения: низкий порог ловит тихие вокальные строки,
+    # которые порог 0.5 пропускал, а короткие паузы режут длинные участки на
+    # фразы, чтобы окна Whisper не обрывали строку посередине.
     VAD_PARAMETERS: dict[str, Any] = {
-        "threshold": 0.5,
+        "threshold": 0.2,
         "neg_threshold": None,
         "min_speech_duration_ms": 250,
-        "max_speech_duration_s": CHUNK_SECONDS,
-        "min_silence_duration_ms": 2000,
-        "speech_pad_ms": 400,
+        "max_speech_duration_s": min(CHUNK_SECONDS, 15.0),
+        "min_silence_duration_ms": 1000,
+        "speech_pad_ms": 800,
     }
     VAD_PARAMETERS.update(_json_object("ASR_VAD_PARAMETERS"))
+    # Участок с низким порогом сохраняется, только если внутри него есть хотя бы
+    # один кадр Silero с уверенной речью >= этого значения. Так музыкальный
+    # проигрыш (интро/аутро) не попадает в Whisper и не даёт галлюцинаций.
+    VAD_CONFIRM_THRESHOLD = _float("ASR_VAD_CONFIRM_THRESHOLD", 0.5, 0.0)
 
     STATIC_DIR = os.getenv(
         "ASR_STATIC_DIR",

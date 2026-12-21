@@ -33,12 +33,15 @@ class PipelineTests(unittest.TestCase):
 
     def test_default_vad_profile(self):
         p = normalize_vad_parameters()
-        self.assertEqual(p["threshold"], 0.5)
+        self.assertEqual(p["threshold"], 0.2)
         self.assertIsNone(p["neg_threshold"])
-        self.assertEqual(p["min_silence_duration_ms"], 2000)
+        self.assertEqual(p["min_silence_duration_ms"], 1000)
+        self.assertEqual(p["speech_pad_ms"], 800)
+        self.assertEqual(p["max_speech_duration_s"], 15.0)
         native = native_vad_options(p)
         self.assertEqual(native["neg_threshold"], -1.0)
-        self.assertEqual(native["min_silence_ms"], 2000)
+        self.assertEqual(native["min_silence_ms"], 1000)
+        self.assertEqual(native["max_speech_ms"], 15000)
 
     def test_timeline_mapping_across_removed_silence(self):
         pieces = (
@@ -82,7 +85,7 @@ class PipelineTests(unittest.TestCase):
         native = native_vad_options(p)
         self.assertEqual(native["threshold"], 0.3)
         self.assertEqual(native["max_speech_ms"], 28000)
-        self.assertEqual(native["speech_pad_ms"], 400)
+        self.assertEqual(native["speech_pad_ms"], 800)
 
     def test_vad_rejects_unknown_and_bad_threshold(self):
         with self.assertRaises(VadParameterError):

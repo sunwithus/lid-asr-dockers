@@ -1,0 +1,142 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.25kB 0.1s done
+#1 DONE 0.1s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.8s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/nvidia/cuda:12.6.3-devel-ubuntu24.04
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7
+#5 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/nvidia/cuda:12.6.3-devel-ubuntu24.04
+#4 DONE 1.2s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [stage-1  1/16] FROM docker.io/library/python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7
+#8 resolve docker.io/library/python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7 0.0s done
+#8 DONE 0.0s
+
+#9 [builder 1/6] FROM docker.io/nvidia/cuda:12.6.3-devel-ubuntu24.04@sha256:392c0df7b577ecae17a17f6ba7f2009c217bb4422f8431c053ae9af61a8c148a
+#9 resolve docker.io/nvidia/cuda:12.6.3-devel-ubuntu24.04@sha256:392c0df7b577ecae17a17f6ba7f2009c217bb4422f8431c053ae9af61a8c148a 0.0s done
+#9 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 651B done
+#7 DONE 0.0s
+
+#10 [stage-1  7/16] COPY --from=builder /src/VERSION /opt/shield/whisper.cpp/VERSION
+#10 CACHED
+
+#11 [stage-1  9/16] COPY --from=builder /usr/local/cuda/lib64/libcublas* /opt/shield/cuda/
+#11 CACHED
+
+#12 [builder 4/6] WORKDIR /src
+#12 CACHED
+
+#13 [stage-1  3/16] WORKDIR /opt/shield
+#13 CACHED
+
+#14 [builder 6/6] RUN cmake -B build -DCMAKE_BUILD_TYPE=Release         -DGGML_CUDA=ON         -DCMAKE_CUDA_ARCHITECTURES=86         -DGGML_NATIVE=OFF         -DBUILD_SHARED_LIBS=OFF         -DWHISPER_BUILD_TESTS=OFF         -DWHISPER_BUILD_SERVER=OFF         -DWHISPER_BUILD_EXAMPLES=ON     && cmake --build build --config Release -j 4 --target whisper-cli
+#14 CACHED
+
+#15 [stage-1  6/16] COPY --from=builder /src/build/bin/whisper-cli /opt/shield/whisper.cpp/whisper-cli
+#15 CACHED
+
+#16 [builder 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends         git cmake build-essential ca-certificates     && rm -rf /var/lib/apt/lists/*
+#16 CACHED
+
+#17 [builder 3/6] RUN git clone --depth 1 --branch v1.9.6 https://github.com/ggml-org/whisper.cpp.git /src
+#17 CACHED
+
+#18 [stage-1  2/16] RUN apt-get update     && apt-get install -y --no-install-recommends         ffmpeg curl ca-certificates libgomp1     && rm -rf /var/lib/apt/lists/*
+#18 CACHED
+
+#19 [stage-1  4/16] COPY requirements.txt /opt/shield/requirements.txt
+#19 CACHED
+
+#20 [stage-1  8/16] COPY --from=builder /usr/local/cuda/lib64/libcudart.so* /opt/shield/cuda/
+#20 CACHED
+
+#21 [stage-1  5/16] RUN python -m pip install --upgrade pip     && python -m pip install -r /opt/shield/requirements.txt
+#21 CACHED
+
+#22 [builder 5/6] RUN git rev-parse HEAD > /src/COMMIT     && printf '%s (%s)' "v1.9.6" "$(cat /src/COMMIT)" > /src/VERSION
+#22 CACHED
+
+#23 [stage-1 10/16] COPY --from=builder /usr/local/cuda/lib64/libcurand.so* /opt/shield/cuda/
+#23 CACHED
+
+#24 [stage-1 11/16] RUN chmod 755 /opt/shield/whisper.cpp/whisper-cli     && ls /opt/shield/cuda     && (ldd /opt/shield/whisper.cpp/whisper-cli || true)     && ! ldd /opt/shield/whisper.cpp/whisper-cli | grep -q "not found"
+#24 1.583 libcublas.so
+#24 1.583 libcublas.so.12
+#24 1.583 libcublas.so.12.6.4.1
+#24 1.583 libcublasLt.so
+#24 1.583 libcublasLt.so.12
+#24 1.583 libcublasLt.so.12.6.4.1
+#24 1.583 libcublasLt_static.a
+#24 1.583 libcublas_static.a
+#24 1.583 libcudart.so
+#24 1.583 libcudart.so.12
+#24 1.583 libcudart.so.12.6.77
+#24 1.583 libcurand.so
+#24 1.583 libcurand.so.10
+#24 1.583 libcurand.so.10.3.7.77
+#24 1.663 /opt/shield/whisper.cpp/whisper-cli: /lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.32' not found (required by /opt/shield/whisper.cpp/whisper-cli)
+#24 1.663 /opt/shield/whisper.cpp/whisper-cli: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by /opt/shield/whisper.cpp/whisper-cli)
+#24 1.663 	linux-vdso.so.1 (0x00007ffcdbbbd000)
+#24 1.663 	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x000074fb3477b000)
+#24 1.663 	libcudart.so.12 => /opt/shield/cuda/libcudart.so.12 (0x000074fb34400000)
+#24 1.663 	libcublas.so.12 => /opt/shield/cuda/libcublas.so.12 (0x000074fb2da00000)
+#24 1.663 	libcublasLt.so.12 => /opt/shield/cuda/libcublasLt.so.12 (0x000074fb0c000000)
+#24 1.663 	libcuda.so.1 => not found
+#24 1.663 	libnccl.so.2 => not found
+#24 1.663 	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000074fb0bde6000)
+#24 1.663 	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000074fb2d920000)
+#24 1.663 	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000074fb34759000)
+#24 1.663 	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000074fb0bc04000)
+#24 1.663 	/lib64/ld-linux-x86-64.so.2 (0x000074fb437ae000)
+#24 1.663 	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000074fb34754000)
+#24 1.663 	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000074fb3474d000)
+#24 1.663 	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000074fb34748000)
+#24 ERROR: process "/bin/sh -c chmod 755 /opt/shield/whisper.cpp/whisper-cli     && ls /opt/shield/cuda     && (ldd /opt/shield/whisper.cpp/whisper-cli || true)     && ! ldd /opt/shield/whisper.cpp/whisper-cli | grep -q \"not found\"" did not complete successfully: exit code: 1
+------
+ > [stage-1 11/16] RUN chmod 755 /opt/shield/whisper.cpp/whisper-cli     && ls /opt/shield/cuda     && (ldd /opt/shield/whisper.cpp/whisper-cli || true)     && ! ldd /opt/shield/whisper.cpp/whisper-cli | grep -q "not found":
+1.663 	libcuda.so.1 => not found
+1.663 	libnccl.so.2 => not found
+1.663 	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000074fb0bde6000)
+1.663 	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000074fb2d920000)
+1.663 	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000074fb34759000)
+1.663 	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000074fb0bc04000)
+1.663 	/lib64/ld-linux-x86-64.so.2 (0x000074fb437ae000)
+1.663 	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x000074fb34754000)
+1.663 	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000074fb3474d000)
+1.663 	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000074fb34748000)
+------
+Dockerfile:81
+--------------------
+  80 |     COPY --from=builder /usr/local/cuda/lib64/libcurand.so* /opt/shield/cuda/
+  81 | >>> RUN chmod 755 /opt/shield/whisper.cpp/whisper-cli \
+  82 | >>>     && ls /opt/shield/cuda \
+  83 | >>>     && (ldd /opt/shield/whisper.cpp/whisper-cli || true) \
+  84 | >>>     && ! ldd /opt/shield/whisper.cpp/whisper-cli | grep -q "not found"
+  85 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c chmod 755 /opt/shield/whisper.cpp/whisper-cli     && ls /opt/shield/cuda     && (ldd /opt/shield/whisper.cpp/whisper-cli || true)     && ! ldd /opt/shield/whisper.cpp/whisper-cli | grep -q \"not found\"" did not complete successfully: exit code: 1
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/vr577olze1heg1kjaysq3qqqg
+BUILD FAILED

@@ -1,0 +1,1 @@
+OK: docker\whisper-asr-local.tar

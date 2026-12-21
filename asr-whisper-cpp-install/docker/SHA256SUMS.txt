@@ -1,0 +1,1 @@
+fcc082d52ec068b468f06b697eb6f51ac9015ecd6f3a091d8016ce37abb4b761  whisper-cpp-local.tar

@@ -1,0 +1,9 @@
+Get-FileHash : Имя "Get-FileHash" не распознано как имя командлета, функции, файла сценария или выполняемой программы. 
+Проверьте правильность написания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:5
++ $h=(Get-FileHash -Algorithm SHA256 'docker\whisper-cpp-local.tar').Ha ...
++     ~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Get-FileHash:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+OK: docker\whisper-cpp-local.tar

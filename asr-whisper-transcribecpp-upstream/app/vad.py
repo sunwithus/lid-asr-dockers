@@ -118,7 +118,11 @@ class OnnxSileroVad:
             providers=["CPUExecutionProvider"],
             sess_options=opts,
         )
-        self._uses_state = "state" in {i.name for i in self.session.get_inputs()}
+        input_names = {i.name for i in self.session.get_inputs()}
+        self._uses_state = "state" in input_names and "sr" in input_names
+        self._uses_hc = "h" in input_names and "c" in input_names
+        if not (self._uses_state or self._uses_hc):
+            raise RuntimeError(f"unsupported Silero VAD ONNX inputs: {sorted(input_names)}")
 
     def _probabilities(self, pcm: np.ndarray) -> np.ndarray:
         window = self.WINDOW
@@ -130,6 +134,15 @@ class OnnxSileroVad:
         inputs = np.concatenate([context, batched], axis=1)
 
         outputs: list[np.ndarray] = []
+        if self._uses_hc:
+            # Silero v6.0/v6.2 ONNX: h/c inputs. Windows are processed in batches.
+            h = np.zeros((1, 1, 128), dtype=np.float32)
+            c = np.zeros((1, 1, 128), dtype=np.float32)
+            for i in range(0, len(inputs), 2000):
+                out, h, c = self.session.run(None, {"input": inputs[i : i + 2000], "h": h, "c": c})
+                outputs.append(out.reshape(-1))
+            return np.concatenate(outputs)
+
         if self._uses_state:
             # Silero v6.3 ONNX: stateful LSTM with inputs input/state/sr.
             state = np.zeros((2, 1, 128), dtype=np.float32)
@@ -141,12 +154,7 @@ class OnnxSileroVad:
                 outputs.append(out.reshape(-1))
             return np.concatenate(outputs)
 
-        # Silero v6.0 ONNX (h/c inputs): windows are processed in batches.
-        h = np.zeros((1, 1, 128), dtype=np.float32)
-        c = np.zeros((1, 1, 128), dtype=np.float32)
-        for i in range(0, len(inputs), 2000):
-            out, h, c = self.session.run(None, {"input": inputs[i : i + 2000], "h": h, "c": c})
-            outputs.append(out.reshape(-1))
+        # Unreachable: the model inputs are checked above.
         return np.concatenate(outputs)
 
     def speech_spans(self, pcm: np.ndarray, params: dict[str, Any]) -> list[tuple[int, int]]:
@@ -227,4 +235,17 @@ class OnnxSileroVad:
                 e = min(len(pcm), e + speech_pad_samples)
             if e > s:
                 spans.append((s, e))
+
+        # Подтверждение речи: низкий порог ловит тихий вокал, но музыкальные
+        # проигрыши без голоса должны быть отброшены (иначе Whisper
+        # галлюцинирует на них «музыка», «песня» и т.п.).
+        confirm = float(getattr(Settings, "VAD_CONFIRM_THRESHOLD", 0.0))
+        if confirm > 0.0 and spans:
+            confirmed: list[tuple[int, int]] = []
+            for s, e in spans:
+                first = max(0, s // self.WINDOW)
+                last = min(len(probs), max(first + 1, (e + self.WINDOW - 1) // self.WINDOW))
+                if last > first and float(np.max(probs[first:last])) >= confirm:
+                    confirmed.append((s, e))
+            spans = confirmed
         return spans

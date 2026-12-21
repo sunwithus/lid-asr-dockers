@@ -1,0 +1,26 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.52kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/nvidia/cuda:12.6.3-devel-ubuntu22.04
+#2 ERROR: failed to do request: Head "https://registry-1.docker.io/v2/nvidia/cuda/manifests/12.6.3-devel-ubuntu22.04": dialing registry-1.docker.io:443 container via direct connection because Docker Desktop has no HTTPS proxy: connecting to registry-1.docker.io:443: dial tcp: lookup registry-1.docker.io: no such host
+
+#3 [internal] load metadata for docker.io/library/python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7
+#3 CANCELED
+------
+ > [internal] load metadata for docker.io/nvidia/cuda:12.6.3-devel-ubuntu22.04:
+------
+Dockerfile:13
+--------------------
+  11 |     ARG PY_IMAGE=python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7
+  12 |     
+  13 | >>> FROM ${CUDA_IMAGE} AS builder
+  14 |     
+  15 |     ARG WHISPER_CPP_TAG=v1.9.6
+--------------------
+ERROR: failed to build: failed to solve: nvidia/cuda:12.6.3-devel-ubuntu22.04: failed to resolve source metadata for docker.io/nvidia/cuda:12.6.3-devel-ubuntu22.04: failed to do request: Head "https://registry-1.docker.io/v2/nvidia/cuda/manifests/12.6.3-devel-ubuntu22.04": dialing registry-1.docker.io:443 container via direct connection because Docker Desktop has no HTTPS proxy: connecting to registry-1.docker.io:443: dial tcp: lookup registry-1.docker.io: no such host
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/nm1s1pgj08ahthxup3pl7ug8k
+BUILD FAILED

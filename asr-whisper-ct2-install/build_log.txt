@@ -1,0 +1,378 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.92kB done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/nvidia/cuda:12.6.3-cudnn-runtime-ubuntu24.04@sha256:8aef630a54bc5c5146ae5ce68e6af5caa3df0fb690bb91544175c91f307e4356
+#3 ...
+
+#4 [internal] load metadata for docker.io/onerahmet/ffmpeg:n7.1@sha256:4a07025b6f6cc10f5700d0590037012816496af51838fd082bc22d9594bd7ff5
+#4 DONE 51.2s
+
+#3 [internal] load metadata for docker.io/nvidia/cuda:12.6.3-cudnn-runtime-ubuntu24.04@sha256:8aef630a54bc5c5146ae5ce68e6af5caa3df0fb690bb91544175c91f307e4356
+#3 DONE 52.3s
+
+#5 [builder 1/6] FROM docker.io/library/python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7
+#5 resolve docker.io/library/python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7 0.0s done
+#5 CACHED
+
+#6 [internal] load .dockerignore
+#6 transferring context: 149B 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [ffmpeg 1/1] FROM docker.io/onerahmet/ffmpeg:n7.1@sha256:4a07025b6f6cc10f5700d0590037012816496af51838fd082bc22d9594bd7ff5
+#8 resolve docker.io/onerahmet/ffmpeg:n7.1@sha256:4a07025b6f6cc10f5700d0590037012816496af51838fd082bc22d9594bd7ff5 0.0s done
+#8 DONE 0.0s
+
+#9 [stage-2 1/9] FROM docker.io/nvidia/cuda:12.6.3-cudnn-runtime-ubuntu24.04@sha256:8aef630a54bc5c5146ae5ce68e6af5caa3df0fb690bb91544175c91f307e4356
+#9 resolve docker.io/nvidia/cuda:12.6.3-cudnn-runtime-ubuntu24.04@sha256:8aef630a54bc5c5146ae5ce68e6af5caa3df0fb690bb91544175c91f307e4356 0.0s done
+#9 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 254.67kB 0.1s done
+#7 DONE 0.1s
+
+#8 [ffmpeg 1/1] FROM docker.io/onerahmet/ffmpeg:n7.1@sha256:4a07025b6f6cc10f5700d0590037012816496af51838fd082bc22d9594bd7ff5
+#8 CACHED
+
+#10 [stage-2 2/9] RUN apt-get -qq update     && apt-get -qq install --no-install-recommends     ca-certificates     libffi8     libssl3t64     zlib1g     libbz2-1.0     libreadline8t64     libsqlite3-0     libncursesw6     libuuid1     libgomp1     libexpat1     && rm -rf /var/lib/apt/lists/*
+#10 28.67 W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+#10 36.73 debconf: delaying package configuration, since apt-utils is not installed
+#10 37.11 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 37.65 Preparing to unpack .../bsdutils_1%3a2.39.3-9ubuntu6.7_amd64.deb ...
+#10 37.84 Unpacking bsdutils (1:2.39.3-9ubuntu6.7) over (1:2.39.3-9ubuntu6.1) ...
+#10 39.07 Setting up bsdutils (1:2.39.3-9ubuntu6.7) ...
+#10 39.17 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 39.19 Preparing to unpack .../ncurses-bin_6.4+20240113-1ubuntu2.2_amd64.deb ...
+#10 39.22 Unpacking ncurses-bin (6.4+20240113-1ubuntu2.2) over (6.4+20240113-1ubuntu2) ...
+#10 39.43 Setting up ncurses-bin (6.4+20240113-1ubuntu2.2) ...
+#10 39.55 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 39.55 Preparing to unpack .../util-linux_2.39.3-9ubuntu6.7_amd64.deb ...
+#10 39.59 Unpacking util-linux (2.39.3-9ubuntu6.7) over (2.39.3-9ubuntu6.1) ...
+#10 40.38 Setting up util-linux (2.39.3-9ubuntu6.7) ...
+#10 40.57 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 40.57 Preparing to unpack .../ncurses-base_6.4+20240113-1ubuntu2.2_all.deb ...
+#10 40.59 Unpacking ncurses-base (6.4+20240113-1ubuntu2.2) over (6.4+20240113-1ubuntu2) ...
+#10 40.85 Setting up ncurses-base (6.4+20240113-1ubuntu2.2) ...
+#10 40.92 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 40.92 Preparing to unpack .../mount_2.39.3-9ubuntu6.7_amd64.deb ...
+#10 40.94 Unpacking mount (2.39.3-9ubuntu6.7) over (2.39.3-9ubuntu6.1) ...
+#10 41.09 Preparing to unpack .../gcc-14-base_14.2.0-4ubuntu2~24.04.2_amd64.deb ...
+#10 41.11 Unpacking gcc-14-base:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04) ...
+#10 41.19 Setting up gcc-14-base:amd64 (14.2.0-4ubuntu2~24.04.2) ...
+#10 41.26 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 41.28 Preparing to unpack .../libstdc++6_14.2.0-4ubuntu2~24.04.2_amd64.deb ...
+#10 41.34 Unpacking libstdc++6:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04) ...
+#10 41.50 Setting up libstdc++6:amd64 (14.2.0-4ubuntu2~24.04.2) ...
+#10 41.57 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 41.57 Preparing to unpack .../libgcc-s1_14.2.0-4ubuntu2~24.04.2_amd64.deb ...
+#10 41.59 Unpacking libgcc-s1:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04) ...
+#10 41.67 Setting up libgcc-s1:amd64 (14.2.0-4ubuntu2~24.04.2) ...
+#10 41.74 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 41.74 Preparing to unpack .../libblkid1_2.39.3-9ubuntu6.7_amd64.deb ...
+#10 41.76 Unpacking libblkid1:amd64 (2.39.3-9ubuntu6.7) over (2.39.3-9ubuntu6.1) ...
+#10 41.85 Setting up libblkid1:amd64 (2.39.3-9ubuntu6.7) ...
+#10 41.91 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 41.92 Preparing to unpack .../libbz2-1.0_1.0.8-5.1ubuntu0.1_amd64.deb ...
+#10 41.94 Unpacking libbz2-1.0:amd64 (1.0.8-5.1ubuntu0.1) over (1.0.8-5.1build0.1) ...
+#10 41.99 Setting up libbz2-1.0:amd64 (1.0.8-5.1ubuntu0.1) ...
+#10 42.05 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 42.06 Preparing to unpack .../libmount1_2.39.3-9ubuntu6.7_amd64.deb ...
+#10 42.08 Unpacking libmount1:amd64 (2.39.3-9ubuntu6.7) over (2.39.3-9ubuntu6.1) ...
+#10 42.17 Setting up libmount1:amd64 (2.39.3-9ubuntu6.7) ...
+#10 42.23 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 42.24 Preparing to unpack .../libsmartcols1_2.39.3-9ubuntu6.7_amd64.deb ...
+#10 42.26 Unpacking libsmartcols1:amd64 (2.39.3-9ubuntu6.7) over (2.39.3-9ubuntu6.1) ...
+#10 42.35 Setting up libsmartcols1:amd64 (2.39.3-9ubuntu6.7) ...
+#10 42.41 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 42.41 Preparing to unpack .../libssl3t64_3.0.13-0ubuntu3.18_amd64.deb ...
+#10 42.44 Unpacking libssl3t64:amd64 (3.0.13-0ubuntu3.18) over (3.0.13-0ubuntu3.4) ...
+#10 42.79 Setting up libssl3t64:amd64 (3.0.13-0ubuntu3.18) ...
+#10 42.84 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 42.85 Preparing to unpack .../libncursesw6_6.4+20240113-1ubuntu2.2_amd64.deb ...
+#10 42.87 Unpacking libncursesw6:amd64 (6.4+20240113-1ubuntu2.2) over (6.4+20240113-1ubuntu2) ...
+#10 42.96 Preparing to unpack .../libtinfo6_6.4+20240113-1ubuntu2.2_amd64.deb ...
+#10 42.98 Unpacking libtinfo6:amd64 (6.4+20240113-1ubuntu2.2) over (6.4+20240113-1ubuntu2) ...
+#10 43.06 Setting up libtinfo6:amd64 (6.4+20240113-1ubuntu2.2) ...
+#10 43.13 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 43.13 Preparing to unpack .../libuuid1_2.39.3-9ubuntu6.7_amd64.deb ...
+#10 43.15 Unpacking libuuid1:amd64 (2.39.3-9ubuntu6.7) over (2.39.3-9ubuntu6.1) ...
+#10 43.21 Setting up libuuid1:amd64 (2.39.3-9ubuntu6.7) ...
+#10 43.26 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 43.27 Preparing to unpack .../zlib1g_1%3a1.3.dfsg-3.1ubuntu2.3_amd64.deb ...
+#10 43.29 Unpacking zlib1g:amd64 (1:1.3.dfsg-3.1ubuntu2.3) over (1:1.3.dfsg-3.1ubuntu2.1) ...
+#10 43.35 Setting up zlib1g:amd64 (1:1.3.dfsg-3.1ubuntu2.3) ...
+#10 43.40 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5319 files and directories currently installed.)
+#10 43.41 Preparing to unpack .../openssl_3.0.13-0ubuntu3.18_amd64.deb ...
+#10 43.43 Unpacking openssl (3.0.13-0ubuntu3.18) over (3.0.13-0ubuntu3.4) ...
+#10 43.55 Preparing to unpack .../ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+#10 43.57 Unpacking ca-certificates (20261130ubuntu0.24.04.1) over (20240203) ...
+#10 44.14 Selecting previously unselected package libexpat1:amd64.
+#10 44.15 Preparing to unpack .../libexpat1_2.6.1-2ubuntu0.9_amd64.deb ...
+#10 44.16 Unpacking libexpat1:amd64 (2.6.1-2ubuntu0.9) ...
+#10 44.23 Preparing to unpack .../libsqlite3-0_3.45.1-1ubuntu2.12_amd64.deb ...
+#10 44.25 Unpacking libsqlite3-0:amd64 (3.45.1-1ubuntu2.12) over (3.45.1-1ubuntu2) ...
+#10 44.36 Selecting previously unselected package libgomp1:amd64.
+#10 44.36 Preparing to unpack .../libgomp1_14.2.0-4ubuntu2~24.04.2_amd64.deb ...
+#10 44.37 Unpacking libgomp1:amd64 (14.2.0-4ubuntu2~24.04.2) ...
+#10 44.44 Setting up libexpat1:amd64 (2.6.1-2ubuntu0.9) ...
+#10 44.46 Setting up libsqlite3-0:amd64 (3.45.1-1ubuntu2.12) ...
+#10 44.48 Setting up libgomp1:amd64 (14.2.0-4ubuntu2~24.04.2) ...
+#10 44.50 Setting up libncursesw6:amd64 (6.4+20240113-1ubuntu2.2) ...
+#10 44.52 Setting up mount (2.39.3-9ubuntu6.7) ...
+#10 44.54 Setting up openssl (3.0.13-0ubuntu3.18) ...
+#10 44.57 Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+#10 45.71 Updating certificates in /etc/ssl/certs...
+#10 46.34 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#10 46.34 17 added, 51 removed; done.
+#10 46.34 Running hooks in /etc/ca-certificates/update.d...
+#10 46.34 done.
+#10 46.36 Processing triggers for libc-bin (2.39-0ubuntu8.3) ...
+#10 DONE 46.5s
+
+#11 [stage-2 3/9] COPY --from=python /usr/local /usr/local
+#11 DONE 1.1s
+
+#12 [stage-2 4/9] RUN ln -sf /usr/local/bin/python3 /usr/local/bin/python     && python -m pip install --no-cache-dir poetry==2.1.3
+#12 2.063 Collecting poetry==2.1.3
+#12 2.672   Downloading poetry-2.1.3-py3-none-any.whl.metadata (7.1 kB)
+#12 3.016 Collecting build<2.0.0,>=1.2.1 (from poetry==2.1.3)
+#12 3.514   Downloading build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+#12 4.822 Collecting cachecontrol<0.15.0,>=0.14.0 (from cachecontrol[filecache]<0.15.0,>=0.14.0->poetry==2.1.3)
+#12 6.378   Downloading cachecontrol-0.14.4-py3-none-any.whl.metadata (3.1 kB)
+#12 8.495 Collecting cleo<3.0.0,>=2.1.0 (from poetry==2.1.3)
+#12 8.665   Downloading cleo-2.1.0-py3-none-any.whl.metadata (12 kB)
+#12 12.92 Collecting dulwich<0.23.0,>=0.22.6 (from poetry==2.1.3)
+#12 13.11   Downloading dulwich-0.22.8-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#12 13.39 Collecting fastjsonschema<3.0.0,>=2.18.0 (from poetry==2.1.3)
+#12 13.60   Downloading fastjsonschema-2.22.3-py3-none-any.whl.metadata (2.1 kB)
+#12 13.85 Collecting findpython<0.7.0,>=0.6.2 (from poetry==2.1.3)
+#12 14.05   Downloading findpython-0.6.3-py3-none-any.whl.metadata (5.3 kB)
+#12 14.34 Collecting installer<0.8.0,>=0.7.0 (from poetry==2.1.3)
+#12 14.53   Downloading installer-0.7.0-py3-none-any.whl.metadata (936 bytes)
+#12 14.94 Collecting keyring<26.0.0,>=25.1.0 (from poetry==2.1.3)
+#12 15.13   Downloading keyring-25.7.0-py3-none-any.whl.metadata (21 kB)
+#12 15.61 Collecting packaging>=24.0 (from poetry==2.1.3)
+#12 15.82   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#12 16.17 Collecting pbs-installer<2026.0.0,>=2025.1.6 (from pbs-installer[download,install]<2026.0.0,>=2025.1.6->poetry==2.1.3)
+#12 16.35   Downloading pbs_installer-2025.12.17-py3-none-any.whl.metadata (992 bytes)
+#12 16.62 Collecting pkginfo<2.0,>=1.12 (from poetry==2.1.3)
+#12 16.84   Downloading pkginfo-1.13.3-py3-none-any.whl.metadata (14 kB)
+#12 17.39 Collecting platformdirs<5,>=3.0.0 (from poetry==2.1.3)
+#12 17.59   Downloading platformdirs-4.16.0-py3-none-any.whl.metadata (5.7 kB)
+#12 17.95 Collecting poetry-core==2.1.3 (from poetry==2.1.3)
+#12 18.15   Downloading poetry_core-2.1.3-py3-none-any.whl.metadata (3.5 kB)
+#12 18.38 Collecting pyproject-hooks<2.0.0,>=1.0.0 (from poetry==2.1.3)
+#12 18.58   Downloading pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+#12 18.94 Collecting requests<3.0,>=2.26 (from poetry==2.1.3)
+#12 19.13   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#12 19.39 Collecting requests-toolbelt<2.0.0,>=1.0.0 (from poetry==2.1.3)
+#12 19.59   Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+#12 19.93 Collecting shellingham<2.0,>=1.5 (from poetry==2.1.3)
+#12 20.15   Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+#12 20.49 Collecting tomlkit<1.0.0,>=0.11.4 (from poetry==2.1.3)
+#12 20.70   Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+#12 21.06 Collecting trove-classifiers>=2022.5.19 (from poetry==2.1.3)
+#12 21.26   Downloading trove_classifiers-2026.9.21.13-py3-none-any.whl.metadata (2.4 kB)
+#12 21.98 Collecting virtualenv<21.0.0,>=20.26.6 (from poetry==2.1.3)
+#12 22.20   Downloading virtualenv-20.39.1-py3-none-any.whl.metadata (3.5 kB)
+#12 25.42 Collecting msgpack<2.0.0,>=0.5.2 (from cachecontrol<0.15.0,>=0.14.0->cachecontrol[filecache]<0.15.0,>=0.14.0->poetry==2.1.3)
+#12 25.61   Downloading msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+#12 26.17 Collecting filelock>=3.8.0 (from cachecontrol[filecache]<0.15.0,>=0.14.0->poetry==2.1.3)
+#12 26.41   Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)
+#12 26.73 Collecting crashtest<0.5.0,>=0.4.1 (from cleo<3.0.0,>=2.1.0->poetry==2.1.3)
+#12 27.21   Downloading crashtest-0.4.1-py3-none-any.whl.metadata (1.1 kB)
+#12 50.56 Collecting rapidfuzz<4.0.0,>=3.0.0 (from cleo<3.0.0,>=2.1.0->poetry==2.1.3)
+#12 50.77   Downloading rapidfuzz-3.14.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (12 kB)
+#12 51.31 Collecting urllib3>=1.25 (from dulwich<0.23.0,>=0.22.6->poetry==2.1.3)
+#12 51.49   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+#12 51.76 Collecting SecretStorage>=3.2 (from keyring<26.0.0,>=25.1.0->poetry==2.1.3)
+#12 51.96   Downloading secretstorage-3.5.0-py3-none-any.whl.metadata (4.0 kB)
+#12 52.20 Collecting jeepney>=0.4.2 (from keyring<26.0.0,>=25.1.0->poetry==2.1.3)
+#12 52.39   Downloading jeepney-0.9.0-py3-none-any.whl.metadata (1.2 kB)
+#12 52.61 Collecting jaraco.classes (from keyring<26.0.0,>=25.1.0->poetry==2.1.3)
+#12 52.78   Downloading jaraco.classes-3.4.0-py3-none-any.whl.metadata (2.6 kB)
+#12 53.07 Collecting jaraco.functools (from keyring<26.0.0,>=25.1.0->poetry==2.1.3)
+#12 53.27   Downloading jaraco_functools-4.6.0-py3-none-any.whl.metadata (2.9 kB)
+#12 53.53 Collecting jaraco.context (from keyring<26.0.0,>=25.1.0->poetry==2.1.3)
+#12 53.71   Downloading jaraco_context-6.1.2-py3-none-any.whl.metadata (4.2 kB)
+#12 54.13 Collecting httpx<1,>=0.27.0 (from pbs-installer[download,install]<2026.0.0,>=2025.1.6->poetry==2.1.3)
+#12 54.31   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#12 55.53 Collecting zstandard>=0.21.0 (from pbs-installer[download,install]<2026.0.0,>=2025.1.6->poetry==2.1.3)
+#12 55.73   Downloading zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.1 kB)
+#12 57.20 Collecting charset_normalizer<4,>=2 (from requests<3.0,>=2.26->poetry==2.1.3)
+#12 57.39   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#12 57.99 Collecting idna<4,>=2.5 (from requests<3.0,>=2.26->poetry==2.1.3)
+#12 58.19   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#12 58.52 Collecting certifi>=2023.5.7 (from requests<3.0,>=2.26->poetry==2.1.3)
+#12 58.73   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#12 59.01 Collecting distlib<1,>=0.3.7 (from virtualenv<21.0.0,>=20.26.6->poetry==2.1.3)
+#12 59.31   Downloading distlib-0.4.5-py2.py3-none-any.whl.metadata (5.3 kB)
+#12 59.36 Collecting filelock>=3.8.0 (from cachecontrol[filecache]<0.15.0,>=0.14.0->poetry==2.1.3)
+#12 59.56   Downloading filelock-3.32.7-py3-none-any.whl.metadata (2.0 kB)
+#12 59.90 Collecting anyio (from httpx<1,>=0.27.0->pbs-installer[download,install]<2026.0.0,>=2025.1.6->poetry==2.1.3)
+#12 60.13   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#12 60.55 Collecting httpcore==1.* (from httpx<1,>=0.27.0->pbs-installer[download,install]<2026.0.0,>=2025.1.6->poetry==2.1.3)
+#12 60.83   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#12 61.54 Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.27.0->pbs-installer[download,install]<2026.0.0,>=2025.1.6->poetry==2.1.3)
+#12 61.81   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#12 64.90 Collecting cryptography>=2.0 (from SecretStorage>=3.2->keyring<26.0.0,>=25.1.0->poetry==2.1.3)
+#12 65.38   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+#12 65.81 Collecting more-itertools (from jaraco.classes->keyring<26.0.0,>=25.1.0->poetry==2.1.3)
+#12 66.00   Downloading more_itertools-11.2.1-py3-none-any.whl.metadata (42 kB)
+#12 67.78 Collecting cffi>=2.0.0 (from cryptography>=2.0->SecretStorage>=3.2->keyring<26.0.0,>=25.1.0->poetry==2.1.3)
+#12 68.02   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#12 68.33 Collecting typing_extensions>=4.16.0 (from anyio->httpx<1,>=0.27.0->pbs-installer[download,install]<2026.0.0,>=2025.1.6->poetry==2.1.3)
+#12 68.53   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#12 68.87 Collecting pycparser (from cffi>=2.0.0->cryptography>=2.0->SecretStorage>=3.2->keyring<26.0.0,>=25.1.0->poetry==2.1.3)
+#12 69.17   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#12 69.56 Downloading poetry-2.1.3-py3-none-any.whl (278 kB)
+#12 74.63 Downloading poetry_core-2.1.3-py3-none-any.whl (332 kB)
+#12 77.69 Downloading build-1.6.1-py3-none-any.whl (31 kB)
+#12 78.08 Downloading cachecontrol-0.14.4-py3-none-any.whl (22 kB)
+#12 78.37 Downloading cleo-2.1.0-py3-none-any.whl (78 kB)
+#12 78.98 Downloading dulwich-0.22.8-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.0 MB)
+#12 82.89    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 290.0 kB/s eta 0:00:00
+#12 83.11 Downloading fastjsonschema-2.22.3-py3-none-any.whl (28 kB)
+#12 83.32 Downloading findpython-0.6.3-py3-none-any.whl (20 kB)
+#12 83.55 Downloading installer-0.7.0-py3-none-any.whl (453 kB)
+#12 84.58 Downloading keyring-25.7.0-py3-none-any.whl (39 kB)
+#12 84.81 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#12 85.25 Downloading pbs_installer-2025.12.17-py3-none-any.whl (68 kB)
+#12 85.48 Downloading pkginfo-1.13.3-py3-none-any.whl (35 kB)
+#12 85.80 Downloading platformdirs-4.16.0-py3-none-any.whl (95 kB)
+#12 86.02 Downloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+#12 86.25 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#12 86.54 Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+#12 86.77 Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+#12 86.96 Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+#12 87.21 Downloading trove_classifiers-2026.9.21.13-py3-none-any.whl (14 kB)
+#12 87.41 Downloading virtualenv-20.39.1-py3-none-any.whl (5.8 MB)
+#12 91.26    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.8/5.8 MB 1.6 MB/s eta 0:00:00
+#12 91.45 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#12 91.74 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#12 92.01 Downloading crashtest-0.4.1-py3-none-any.whl (7.6 kB)
+#12 92.22 Downloading distlib-0.4.5-py2.py3-none-any.whl (474 kB)
+#12 92.55 Downloading filelock-3.32.7-py3-none-any.whl (100 kB)
+#12 92.75 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#12 93.05 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#12 93.29 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#12 93.54 Downloading jeepney-0.9.0-py3-none-any.whl (49 kB)
+#12 93.73 Downloading msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+#12 94.09 Downloading rapidfuzz-3.14.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+#12 95.82    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 1.8 MB/s eta 0:00:00
+#12 96.03 Downloading secretstorage-3.5.0-py3-none-any.whl (15 kB)
+#12 96.23 Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+#12 96.45 Downloading zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.6 MB)
+#12 99.49    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 1.9 MB/s eta 0:00:00
+#12 99.69 Downloading jaraco.classes-3.4.0-py3-none-any.whl (6.8 kB)
+#12 99.89 Downloading jaraco_context-6.1.2-py3-none-any.whl (7.9 kB)
+#12 100.1 Downloading jaraco_functools-4.6.0-py3-none-any.whl (11 kB)
+#12 100.3 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+#12 102.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 2.6 MB/s eta 0:00:00
+#12 102.4 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#12 102.6 Downloading more_itertools-11.2.1-py3-none-any.whl (74 kB)
+#12 102.8 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#12 103.1 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#12 103.4 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#12 103.6 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#12 103.8 Installing collected packages: trove-classifiers, distlib, zstandard, urllib3, typing_extensions, tomlkit, shellingham, rapidfuzz, pyproject-hooks, pycparser, poetry-core, platformdirs, pkginfo, pbs-installer, packaging, msgpack, more-itertools, jeepney, jaraco.context, installer, idna, h11, filelock, fastjsonschema, crashtest, charset_normalizer, certifi, virtualenv, requests, jaraco.functools, jaraco.classes, httpcore, findpython, dulwich, cleo, cffi, build, anyio, requests-toolbelt, httpx, cryptography, cachecontrol, SecretStorage, keyring, poetry
+#12 108.1 Successfully installed SecretStorage-3.5.0 anyio-4.16.0 build-1.6.1 cachecontrol-0.14.4 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cleo-2.1.0 crashtest-0.4.1 cryptography-51.0.1 distlib-0.4.5 dulwich-0.22.8 fastjsonschema-2.22.3 filelock-3.32.7 findpython-0.6.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 installer-0.7.0 jaraco.classes-3.4.0 jaraco.context-6.1.2 jaraco.functools-4.6.0 jeepney-0.9.0 keyring-25.7.0 more-itertools-11.2.1 msgpack-1.2.4 packaging-26.4 pbs-installer-2025.12.17 pkginfo-1.13.3 platformdirs-4.16.0 poetry-2.1.3 poetry-core-2.1.3 pycparser-3.12 pyproject-hooks-1.3.3 rapidfuzz-3.14.7 requests-2.34.2 requests-toolbelt-1.0.0 shellingham-1.5.4 tomlkit-0.15.3 trove-classifiers-2026.9.21.13 typing_extensions-4.16.0 urllib3-2.8.1 virtualenv-20.39.1 zstandard-0.26.0
+#12 108.1 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 109.1 
+#12 109.1 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#12 109.1 [notice] To update, run: pip install --upgrade pip
+#12 DONE 109.8s
+
+#13 [stage-2 5/9] WORKDIR /app
+#13 DONE 0.1s
+
+#14 [stage-2 6/9] COPY pyproject.toml poetry.lock README.md ./
+#14 DONE 0.1s
+
+#15 [stage-2 7/9] COPY app ./app
+#15 DONE 0.1s
+
+#16 [stage-2 8/9] RUN poetry config virtualenvs.in-project true     && poetry install --without dev --no-interaction     && python -c "import fastapi_offline, faster_whisper, ctranslate2, ssl; print('deps ok')"
+#16 5.443 Creating virtualenv whisper-asr-webservice in /app/.venv
+#16 7.274 Installing dependencies from lock file
+#16 7.434 
+#16 7.434 Package operations: 47 installs, 0 updates, 0 removals
+#16 7.434 
+#16 7.435   - Installing mdurl (0.1.2)
+#16 8.663   - Installing certifi (2026.6.17)
+#16 8.663   - Installing h11 (0.16.0)
+#16 8.665   - Installing idna (3.18)
+#16 8.665   - Installing markdown-it-py (4.2.0)
+#16 8.668   - Installing pygments (2.20.0)
+#16 8.669   - Installing typing-extensions (4.15.0)
+#16 11.65   - Installing annotated-doc (0.0.4)
+#16 11.65   - Installing anyio (4.14.1)
+#16 11.65   - Installing click (8.4.2)
+#16 11.65   - Installing httpcore (1.0.9)
+#16 11.65   - Installing rich (15.0.0)
+#16 11.65   - Installing shellingham (1.5.4)
+#16 12.69   - Installing annotated-types (0.7.0)
+#16 12.69   - Installing filelock (3.29.4)
+#16 12.69   - Installing fsspec (2026.6.0)
+#16 12.69   - Installing hf-xet (1.5.1)
+#16 12.69   - Installing httpx (0.28.1)
+#16 12.69   - Installing packaging (26.2)
+#16 12.69   - Installing pydantic-core (2.46.4)
+#16 12.69   - Installing pyyaml (6.0.3)
+#16 12.69   - Installing tqdm (4.68.3)
+#16 12.69   - Installing typer (0.25.1)
+#16 12.69   - Installing typing-inspection (0.4.2)
+#16 18.21   - Installing flatbuffers (25.12.19)
+#16 18.21   - Installing huggingface-hub (1.21.0)
+#16 18.21   - Installing numpy (2.4.6)
+#16 18.21   - Installing protobuf (7.35.1)
+#16 18.21   - Installing pydantic (2.13.4)
+#16 18.21   - Installing setuptools (82.0.1)
+#16 18.21   - Installing starlette (1.3.1)
+#16 27.79   - Installing av (17.1.0)
+#16 27.79   - Installing ctranslate2 (4.8.0)
+#16 27.79   - Installing fastapi (0.138.1)
+#16 27.80   - Installing future (1.0.0)
+#16 27.80   - Installing httptools (0.8.0)
+#16 27.80   - Installing onnxruntime (1.27.0)
+#16 27.80   - Installing python-dotenv (1.2.2)
+#16 27.80   - Installing tokenizers (0.23.1)
+#16 27.80   - Installing uvloop (0.22.1)
+#16 27.80   - Installing watchfiles (1.2.0)
+#16 27.80   - Installing websockets (16.0)
+#16 57.83   - Installing fastapi-offline (1.7.7)
+#16 57.83   - Installing faster-whisper (1.2.1)
+#16 57.83   - Installing ffmpeg-python (0.2.0)
+#16 57.84   - Installing python-multipart (0.0.32)
+#16 57.84   - Installing uvicorn (0.49.0)
+#16 59.62 
+#16 59.62 Installing the current project: whisper-asr-webservice (1.11.0-dev)
+#16 61.52 deps ok
+#16 DONE 64.1s
+
+#17 [stage-2 9/9] COPY --from=ffmpeg /usr/local/bin/ffmpeg /usr/local/bin/ffmpeg
+#17 DONE 1.6s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 28.8s done
+#18 exporting manifest sha256:147ba1f1099374b854335f850fa8c358d23dd9ebeb1cbcdd0216c5ad5119f911 0.0s done
+#18 exporting config sha256:16499e5814bed5e1a78526139c2964e8b6ab7e1b5afcd3bb7db827f703ce8afc 0.0s done
+#18 exporting attestation manifest sha256:abad4e9ad09938dc37d0b4a9c9aae486f00c18ba41d374e31f1c9d5db350553c 0.0s done
+#18 exporting manifest list sha256:9177dae984820008999c05785611fd024b4aa03d80f8fbf9c47e50dd4e284b4c
+#18 exporting manifest list sha256:9177dae984820008999c05785611fd024b4aa03d80f8fbf9c47e50dd4e284b4c 0.0s done
+#18 naming to docker.io/library/whisper-asr:local done
+#18 unpacking to docker.io/library/whisper-asr:local
+#18 unpacking to docker.io/library/whisper-asr:local 17.8s done
+#18 DONE 47.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/xybxchags068ihtig3nq0ke89
+Built whisper-asr:local (from cache)

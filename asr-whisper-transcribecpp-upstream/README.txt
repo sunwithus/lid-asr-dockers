@@ -131,9 +131,15 @@ Whisper в transcribe.cpp 0.6.0 выдаёт сегментные, но НЕ п�
 7. Подряд идущие одинаковые сегменты удаляются только рядом по времени; легитимные
    повторы в разных частях записи сохраняются.
 
-Параметры VAD по умолчанию совпадают с профилем faster-whisper (VadOptions):
-  threshold=0.5, neg_threshold=null (0.35), min_speech_duration_ms=250,
-  max_speech_duration_s=30, min_silence_duration_ms=2000, speech_pad_ms=400.
+Параметры VAD по умолчанию (профиль для пения, проверен на балладе Высоцкого):
+  threshold=0.2, neg_threshold=null (0.15), min_speech_duration_ms=250,
+  max_speech_duration_s=15, min_silence_duration_ms=1000, speech_pad_ms=800.
+  Низкий порог 0.2 нужен, чтобы не пропускать тихие вокальные строки:
+  порог 0.5 терял до 50 с песни, а max_speech_duration_s=15 делит длинный
+  вокал по паузам на фразы, которые затем упаковываются в окна <=30 с.
+  ASR_VAD_CONFIRM_THRESHOLD (0.5) отбрасывает VAD-участки без единого кадра
+  с уверенной речью >= порога: так музыкальное интро/аутро не попадает в
+  Whisper и не вызывает галлюцинаций («музыка», «песня» и т.п.).
 
 Основные ENV
 ------------
@@ -149,6 +155,7 @@ Whisper в transcribe.cpp 0.6.0 выдаёт сегментные, но НЕ п�
   ASR_VAD_ONNX_PATH       путь к silero_vad_v6.onnx
   ASR_VAD_PATH            путь к GGUF VAD для режима native
   ASR_VAD_PARAMETERS      JSON с переопределениями VAD
+  ASR_VAD_CONFIRM_THRESHOLD  порог подтверждения речи для ONNX VAD (0.5)
   ASR_CHUNK_SECONDS       <=30, по умолчанию 30
   ASR_TEMPERATURE         0.0
   ASR_TEMPERATURE_INC     0.2 — шаг повышения температуры при fallback
