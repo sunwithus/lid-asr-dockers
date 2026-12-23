@@ -1,0 +1,127 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.52kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/nvidia/cuda:12.6.3-devel-ubuntu22.04
+#2 DONE 3.4s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7
+#3 DONE 3.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [builder 1/6] FROM docker.io/nvidia/cuda:12.6.3-devel-ubuntu22.04@sha256:d49bb8a4ff97fb5fe477947a3f02aa8c0a53eae77e11f00ec28618a0bcaa2ad1
+#5 resolve docker.io/nvidia/cuda:12.6.3-devel-ubuntu22.04@sha256:d49bb8a4ff97fb5fe477947a3f02aa8c0a53eae77e11f00ec28618a0bcaa2ad1 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1  1/18] FROM docker.io/library/python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7
+#6 resolve docker.io/library/python:3.12-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7 0.0s done
+#6 DONE 0.0s
+
+#7 [builder 5/6] RUN git rev-parse HEAD > /src/COMMIT     && printf '%s (%s)' "v1.9.6" "$(cat /src/COMMIT)" > /src/VERSION
+#7 CACHED
+
+#8 [builder 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends         git cmake build-essential ca-certificates     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [builder 3/6] RUN git clone --depth 1 --branch v1.9.6 https://github.com/ggml-org/whisper.cpp.git /src
+#9 CACHED
+
+#10 [builder 4/6] WORKDIR /src
+#10 CACHED
+
+#11 [builder 6/6] RUN cmake -B build -DCMAKE_BUILD_TYPE=Release         -DGGML_CUDA=ON         -DCMAKE_CUDA_ARCHITECTURES=86         -DGGML_NATIVE=OFF         -DBUILD_SHARED_LIBS=OFF         -DWHISPER_BUILD_TESTS=OFF         -DWHISPER_BUILD_SERVER=OFF         -DWHISPER_BUILD_EXAMPLES=ON     && cmake --build build --config Release -j 4 --target whisper-cli
+#11 CACHED
+
+#12 [internal] load build context
+#12 transferring context: 651B done
+#12 DONE 0.0s
+
+#13 [stage-1  5/18] RUN python -m pip install --upgrade pip     && python -m pip install -r /opt/shield/requirements.txt
+#13 CACHED
+
+#14 [stage-1  8/18] COPY --from=builder /usr/local/cuda/lib64/libcudart.so* /opt/shield/cuda/
+#14 CACHED
+
+#15 [stage-1  9/18] COPY --from=builder /usr/local/cuda/lib64/libcublas* /opt/shield/cuda/
+#15 CACHED
+
+#16 [stage-1 10/18] COPY --from=builder /usr/local/cuda/lib64/libcurand.so* /opt/shield/cuda/
+#16 CACHED
+
+#17 [stage-1  2/18] RUN apt-get update     && apt-get install -y --no-install-recommends         ffmpeg curl ca-certificates libgomp1     && rm -rf /var/lib/apt/lists/*
+#17 CACHED
+
+#18 [stage-1  3/18] WORKDIR /opt/shield
+#18 CACHED
+
+#19 [stage-1  6/18] COPY --from=builder /src/build/bin/whisper-cli /opt/shield/whisper.cpp/whisper-cli
+#19 CACHED
+
+#20 [stage-1  4/18] COPY requirements.txt /opt/shield/requirements.txt
+#20 CACHED
+
+#21 [stage-1  7/18] COPY --from=builder /src/VERSION /opt/shield/whisper.cpp/VERSION
+#21 CACHED
+
+#22 [stage-1 11/18] COPY --from=builder /usr/local/cuda/lib64/libnccl.so* /opt/shield/cuda/
+#22 CACHED
+
+#23 [stage-1 12/18] COPY --from=builder /usr/lib/x86_64-linux-gnu/libnccl.so* /opt/shield/cuda/
+#23 DONE 0.9s
+
+#24 [stage-1 13/18] RUN chmod 755 /opt/shield/whisper.cpp/whisper-cli     && ls /opt/shield/cuda     && { ldd /opt/shield/whisper.cpp/whisper-cli | grep "not found" | grep -v "libcuda.so.1" && exit 1 || exit 0; }
+#24 1.268 libcublas.so
+#24 1.268 libcublas.so.12
+#24 1.268 libcublas.so.12.6.4.1
+#24 1.268 libcublasLt.so
+#24 1.268 libcublasLt.so.12
+#24 1.268 libcublasLt.so.12.6.4.1
+#24 1.268 libcublasLt_static.a
+#24 1.268 libcublas_static.a
+#24 1.268 libcudart.so
+#24 1.268 libcudart.so.12
+#24 1.268 libcudart.so.12.6.77
+#24 1.268 libcurand.so
+#24 1.268 libcurand.so.10
+#24 1.268 libcurand.so.10.3.7.77
+#24 1.268 libnccl.so
+#24 1.268 libnccl.so.2
+#24 1.268 libnccl.so.2.23.4
+#24 DONE 1.3s
+
+#25 [stage-1 14/18] COPY app/ /opt/shield/app/
+#25 DONE 0.1s
+
+#26 [stage-1 15/18] COPY static/ /opt/shield/static/
+#26 DONE 0.1s
+
+#27 [stage-1 16/18] COPY vad/ /opt/shield/vad/
+#27 DONE 0.1s
+
+#28 [stage-1 17/18] RUN useradd --create-home --uid 10001 shield     && chown -R shield:shield /opt/shield
+#28 DONE 42.2s
+
+#29 [stage-1 18/18] WORKDIR /opt/shield
+#29 DONE 0.1s
+
+#30 exporting to image
+#30 exporting layers
+#30 exporting layers 169.4s done
+#30 exporting manifest sha256:ec7c9c40a4f6bfa8f7c432b5fcdd884f41b6bdceee25c1ff3db06cd54ade5ea8 0.0s done
+#30 exporting config sha256:eec9b2cd2233058836be409ea3e5671efda1c381059f4e6a3f4c9289fe5f395e 0.0s done
+#30 exporting attestation manifest sha256:fed96bd7bc679508958a6c2791139a2b85e6622d65a67fe6131d408814cf974e 0.0s done
+#30 exporting manifest list sha256:027756874174c930c88238046c12a5a6054793c4b0e6f90a54c07da153cc500e 0.0s done
+#30 naming to docker.io/library/whisper-cpp:local done
+#30 unpacking to docker.io/library/whisper-cpp:local
+#30 unpacking to docker.io/library/whisper-cpp:local 141.6s done
+#30 DONE 311.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/tkmw0b8gf3ch9kf53cnirpjuy
+Built [whisper-cpp:local]: 5559828587 bytes
+Start (GPU): scripts\run_container.cmd
+Start (CPU): scripts\run_container_cpu.cmd

@@ -56,7 +56,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     ASR_VAD_ONNX_PATH=/opt/shield/vad/silero_vad_v6.onnx \
     ASR_STATIC_DIR=/opt/shield/static \
     ASR_TMP_DIR=/tmp \
-    LD_LIBRARY_PATH=/opt/shield/cuda:/usr/local/nvidia/lib64:/usr/local/nvidia/lib \
+    LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:/usr/local/nvidia/lib64:/usr/local/nvidia/lib:/opt/shield/cuda:/opt/shield/cuda-stubs \
     PORT=8000
 
 RUN apt-get update \
@@ -80,6 +80,10 @@ COPY --from=builder /usr/local/cuda/lib64/libcurand.so* /opt/shield/cuda/
 COPY --from=builder /usr/local/cuda/lib64/libnccl.so* /opt/shield/cuda/
 # NCCL in the CUDA devel image lives under the system lib dir (found by cmake).
 COPY --from=builder /usr/lib/x86_64-linux-gnu/libnccl.so* /opt/shield/cuda/
+# Stub libcuda.so.1 for CPU-only containers (started without --gpus): dlopen succeeds,
+# driver calls fail and ggml falls back to the CPU backend. Kept LAST in LD_LIBRARY_PATH
+# so the real driver lib (injected by nvidia-container-runtime) wins with --gpus all.
+COPY --from=builder /usr/local/cuda/lib64/stubs/libcuda.so /opt/shield/cuda-stubs/libcuda.so.1
 # libcuda.so.1 is the driver lib: injected by nvidia-container-runtime at run time.
 RUN chmod 755 /opt/shield/whisper.cpp/whisper-cli \
     && ls /opt/shield/cuda \
